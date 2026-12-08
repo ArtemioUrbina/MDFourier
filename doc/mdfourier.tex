@@ -1190,7 +1190,7 @@ The file names for these graphs have the format:\\ \nolinkurl{PHASE_DIFF__ALL_Re
 
 \subsubsection{Waveforms}
 
-Plots the samples of selected blocks from both files. By default these are the \textit{sync} pulses and the blocks of type \textit{time domain} in the profile. It is disabled with \textit{-Q}.
+Plots the samples of selected blocks from both files. By default these are the \textit{sync} pulses and the blocks of type \textit{time domain} in the profile. For the \textit{sync} pulses, it shows the frame before each pulse and the one with the pulse. It is disabled with \textit{-Q}.
 
 The \textit{-u} option creates them for every block: \textit{-uu} plots the samples after applying the window used for the \ac{dft}, and \textit{-uuu} creates both. \textit{-uuuu} does the same, and shows the zero padding as used, without clipping it when it is present in both files. The \textit{-H} option creates them only for the blocks with a high percentage of differences, for example \textit{-H 5} for those with more than \textit{5\%}. The vertical scale can be zoomed with \textit{-a}.
 
@@ -1206,7 +1206,7 @@ The file names for these graphs have the format:\\ \nolinkurl{CLK_01_Name_A_Refe
 
 When the profile has \textit{channel separation} blocks and both files are stereo, a graph summarizes the results for each of those blocks.\footnote{See appendix~\ref{separation}.} Each block has a pair of bars, one for the \textit{Reference} and one for the \textit{Comparison}, labeled below each bar, with the separation in \ac{db} and the active channel on top. Higher is better. A hollow bar means the leak into the silent channel is below its noise floor, so the value is only a minimum. When the tone plays in both channels, the level difference between left and right and their phase difference are shown instead of bars.
 
-Below each block are its name and its state: the active channel and frequency, \textit{L/R inverted} when the tone is in opposite channels in each file, or \textit{channels differ} when one file plays it in both channels and the other in one. A warning is drawn when the channels are inverted.
+Below each block are its name and its state: the active channel and frequency, \textit{CM L/R swapped} when the \textit{Comparison} plays the tone in the opposite channel to the \textit{Reference}, or \textit{channels differ} when one file plays it in both channels and the other in one. A warning is drawn when the \textit{Comparison}'s channels are swapped. As in every graph, it only reports how the \textit{Comparison} differs from the \textit{Reference}, not which file is right.
 
 The file names for these graphs have the format:\\ \nolinkurl{SEP_Reference_vs_Comparison.png}
 
@@ -1243,6 +1243,8 @@ usage: mdfourier -P profile.mdf -r reference.wav -c compare.wav
       (0 to disable auto adjust)
   -T: Increase Sync detection <T>olerance (ignore frequency, can be added up to -TTT)
       -TTTT also accepts pulses of half a frame (emulated audio)
+      -T only applies to the previous detector: with -K, or when the current one fails
+  -K: Use the previous sync pulse detection
   -Y: Define the Reference Video Format from the profile
   -Z: Define the Comparison Video Format from the profile
   -m: Set <m>anual sync samples,
@@ -1758,7 +1760,28 @@ There are two possible causes and the software can't tell them apart. Either the
 
 If the detected \textit{frame rate} differs too much from the one in the profile, an error is shown since the profile or video format is probably wrong. It can be ignored with \textit{-I}.
 
-If the \textit{sync pulses} are not detected, the \textit{-T} option makes the detection more tolerant. It can be repeated up to four times, each level relaxing the detection further: \textit{-T} ignores the frequency of the pulses, \textit{-TT} and \textit{-TTT} accept noisier and less regular pulse trains, and \textit{-TTTT} also accepts pulses as short as half a frame.
+When the profile has both \textit{sync} pulse trains, they are found at once: the detector looks for the pulses of both trains together, compares the frames between them with the profile, and measures the \textit{frame rate} from the pulses themselves. If it can't find them, the log shows this line and the previous detector is used instead:
+\begin{verbatim}
+ - Sync: pulse trains not found, using the previous detection
+\end{verbatim}
+
+The \textit{-K} option uses the previous detector from the start. Profiles with only the starting pulse train always use it.
+
+The log reports when the detection is not exact:
+\begin{verbatim}
+ - WARNING: Sync pulse trains have 9 and 10 of 10 pulses
+ - Sync: closing pulse train is 1 frames later than the profile places it
+ - WARNING: The frame count between sync pulse trains is uncertain (+-0.6 frames),
+   consider using -m
+\end{verbatim}
+
+With \textit{-v} it adds the position of both trains, the frames between them, the \textit{frame rate} measured and how well the pulses fit it:
+\begin{verbatim}
+ - Sync: start 3456 end 11264512 frames 3518 (profile 3518) 59.922751 Hz +-0.85 ppm
+   residual 0.012 ms
+\end{verbatim}
+
+If the \textit{sync pulses} are not detected, the \textit{-T} option makes the previous detection more tolerant. It can be repeated up to four times, each level relaxing the detection further: \textit{-T} ignores the frequency of the pulses, \textit{-TT} and \textit{-TTT} accept noisier and less regular pulse trains, and \textit{-TTTT} also accepts pulses as short as half a frame.
 
 The last level is meant for emulated audio, such as the \textit{Sound Blaster} emulation of \textit{PCI} cards under \textit{Windows} or with their \textit{DOS} drivers. These can delay each write to the \textit{FM} chip to a fixed time grid, so the pulses come out shorter or longer than a frame. With \textit{-TTTT} each pulse is used where it was found, without centering it by its length, so the alignment can be off by a fraction of a frame and the results should be read with that in mind. The option only changes the detection when it is used, so the recordings that already worked are not affected, and the log shows it is enabled:
 \begin{verbatim}
@@ -1790,11 +1813,12 @@ If the leak is less than \db{6} above the noise floor of the silent channel, it 
 
 When the leak is less than \db{10} below the active channel, the tone is considered to play in both channels. The level difference between left and right, and the phase difference between them, are reported instead.
 
-The log has a line for each block with both files. When the active channel is the same in both, the difference between them is added. It then reports the lowest separation found, how many results were limited by the noise floor, and warnings when the channels are inverted between the files or when one file plays a tone in both channels and the other in one. The summary lines have this format, and the results are drawn in their own graph.\footnote{See section~\ref{outputfiles}.}
+The log has a line for each block with both files. When the active channel is the same in both, the difference between them is added. It then reports the lowest separation found, how many results were limited by the noise floor, and warnings when the \textit{Comparison}'s channels are swapped against the \textit{Reference} or when one file plays a tone in both channels and the other in one. The summary lines have this format, and the results are drawn in their own graph.\footnote{See section~\ref{outputfiles}.}
 
 \begin{verbatim}
 * Channel separation (tone in one channel, the other read at the same frequency):
 - Lowest separation: 55.0dB in PCM8_Sep# 1
+- WARNING: Comparison L/R swapped in 2 of 6 single channel blocks
 \end{verbatim}
 
 \chapter{Noise compared by bands}
@@ -1972,7 +1996,7 @@ The \textit{Tone Generator} starts every event at the vertical retrace, within a
 	\item \textit{Windows} interrupts the program to deliver its own timer ticks and run other tasks. When a retrace goes by, the \textit{Tone Generator} catches up instead of stopping, so the events of that frame start late. Under \textit{Windows 3.1} this happened in about one frame out of four, by up to \textit{52} \ac{ms}. The report at the end lists the late and missed frames.
 	\item The interrupts from the \textit{Sound Blaster} can arrive late, or not at all, when a \textit{Windows} driver also uses the card. Then the \ac{pcm} sections can be missing or shifted. Under \textit{Windows 3.1}, removing the \textit{Sound Blaster} driver from \textit{SYSTEM.INI} and adding \textit{TrapTimerPorts=OFF} to its \textit{[386Enh]} section can help.
 	\item The \textit{ESS} \textit{Extended} mode and \textit{WSS} codecs are left to \textit{Windows}, so \textit{16 bit} \ac{pcm} is played only through a \textit{DSP 4.xx}.
-	\item \textit{PCI} cards such as the \textit{Sound Blaster Live!} emulate a \textit{Sound Blaster}, under \textit{Windows} or with their \textit{DOS} drivers. The writes to the \textit{FM} chip are delayed to a fixed time grid, so the sync pulses come out shorter or longer than a frame, and need \textit{-TTTT}. The \textit{FM} and \ac{pcm} sections can also be offset by about a frame from each other, since each one has its own latency.
+	\item \textit{PCI} cards such as the \textit{Sound Blaster Live!} emulate a \textit{Sound Blaster}, under \textit{Windows} or with their \textit{DOS} drivers. The writes to the \textit{FM} chip are delayed to a fixed time grid, so the sync pulses come out shorter or longer than a frame, and need \textit{-TTTT} through the previous detector. The \textit{FM} and \ac{pcm} sections can also be offset by about a frame from each other, since each one has its own latency.
 \end{itemize}
 
 Late frames move the sync pulses too, and short noises such as clicks can be taken for them. When the sync is not detected, or is detected in the wrong place, the pulses can be given manually with \textit{-m}.\footnote{See section~\ref{extracommand}.} Even when aligned, the events within the blocks don't start at the same time as in a recording from \textit{MS-DOS}.
