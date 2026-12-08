@@ -2457,7 +2457,7 @@ int DrawLabelsMDF(PlotFile *plot, char *Gname, char *GType, int type, parameters
 	if(config->warningStereoReversed)
 	{
 		PLOT_WARN(1, warning++);
-		pl_alabel_r(plot->plotter, 'l', 'l', "WARNING: L/R Channels might be reversed (or mono)");
+		pl_alabel_r(plot->plotter, 'l', 'l', "WARNING: Comparison L/R might be swapped (or mono)");
 	}
 
 	if(config->substractAveragePlot)
@@ -7220,6 +7220,16 @@ void PlotCLKSpectrogramInternal(AudioSignal *Signal, char *filename, int clock, 
 	ClosePlot(&plot);
 }
 
+void SetFontToFit(PlotFile *plot, char *label, double width, parameters *config)
+{
+	double	labelwidth = 0;
+
+	pl_ffontsize_r(plot->plotter, FONT_SIZE_1);
+	labelwidth = pl_flabelwidth_r(plot->plotter, label);
+	if(labelwidth > width)
+		pl_ffontsize_r(plot->plotter, FONT_SIZE_1*width/labelwidth);
+}
+
 void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal, parameters *config)
 {
 	PlotFile	plot;
@@ -7307,15 +7317,26 @@ void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal,
 			{
 				AudioBlocks	*blk = r ? com : ref;
 				int			lim = 0;
+				double		y = bottom + height*(0.34 - r*0.14);
 
+				SetPenColor(color, r ? 0x8000 : 0xffff, &plot);
 				if(!blk->sepValid)
 					sprintf(label, "%s: no tone", r ? "CM" : "RF");
 				else
-					sprintf(label, "%s L-R %+0.2fdB %+0.1f deg", r ? "CM" : "RF", GetSeparationDB(blk, &lim), blk->sepPhaseDiff);
-				SetPenColor(color, r ? 0x8000 : 0xffff, &plot);
-				pl_fmove_r(plot.plotter, center, bottom + height*(0.30 - r*0.08));
+				{
+					// two lines, so it stays within the block
+					sprintf(label, "%s L-R %+0.2fdB", r ? "CM" : "RF", GetSeparationDB(blk, &lim));
+					SetFontToFit(&plot, label, slot*0.9, config);
+					pl_fmove_r(plot.plotter, center, y);
+					pl_alabel_r(plot.plotter, 'c', 'c', label);
+					y -= resY*0.022;
+					sprintf(label, "%+0.1f deg", blk->sepPhaseDiff);
+				}
+				SetFontToFit(&plot, label, slot*0.9, config);
+				pl_fmove_r(plot.plotter, center, y);
 				pl_alabel_r(plot.plotter, 'c', 'c', label);
 			}
+			pl_ffontsize_r(plot.plotter, FONT_SIZE_1);
 		}
 		else
 		{
@@ -7356,6 +7377,7 @@ void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal,
 		pl_pencolor_r(plot.plotter, 0xaaaa, 0xaaaa, 0xaaaa);
 		pl_fmove_r(plot.plotter, center, bottom - resY*0.04);
 		sprintf(label, "%s# %d", GetBlockDisplayName(config, b), GetBlockSubIndex(config, b));
+		SetFontToFit(&plot, label, slot*0.9, config);
 		pl_alabel_r(plot.plotter, 'c', 'c', label);
 		pl_fmove_r(plot.plotter, center, bottom - resY*0.062);
 		if(ref->sepValid && com->sepValid && ref->sepActive != com->sepActive)
@@ -7363,7 +7385,7 @@ void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal,
 			pl_pencolor_r(plot.plotter, 0xffff, 0xaaaa, 0);
 			if(ref->sepActive != CHANNEL_STEREO && com->sepActive != CHANNEL_STEREO)
 			{
-				sprintf(label, "L/R inverted");
+				sprintf(label, "CM L/R swapped");
 				inverted++;
 			}
 			else
@@ -7374,7 +7396,9 @@ void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal,
 				ref->sepValid ? ref->sepHertz : com->sepHertz);
 		if(ref->sepValid && com->sepValid && ref->sepActive != CHANNEL_STEREO && com->sepActive != CHANNEL_STEREO)
 			single++;
+		SetFontToFit(&plot, label, slot*0.9, config);
 		pl_alabel_r(plot.plotter, 'c', 'c', label);
+		pl_ffontsize_r(plot.plotter, FONT_SIZE_1);
 	}
 
 	pl_pencolor_r(plot.plotter, 0xaaaa, 0xaaaa, 0xaaaa);

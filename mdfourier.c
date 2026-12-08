@@ -762,7 +762,7 @@ int FrequencyDomainNormalize(AudioSignal **ReferenceSignal, AudioSignal **Compar
 		MaxRef.channel != MaxTar.channel &&
 		fabs(ratiodB) > STEREO_TOLERANCE_REPORT)
 	{
-		logmsg(" - WARNING: Left and right channels might be reversed or converted from mono to stereo");
+		logmsg(" - WARNING: Comparison L/R might be swapped, or converted from mono to stereo");
 		if(config->verbose)
 			logmsg(" %g/%g", fabs(ratiodB), STEREO_TOLERANCE_REPORT);
 		logmsg("\n");
@@ -3844,7 +3844,7 @@ void ReportSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSigna
 			{
 				if(refSingle && comSingle)
 				{
-					sprintf(diffText, " <- L/R inverted");
+					sprintf(diffText, " <- CM L/R swapped");
 					inverted++;
 				}
 				else
