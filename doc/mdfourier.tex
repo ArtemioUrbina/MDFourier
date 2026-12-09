@@ -1204,7 +1204,7 @@ The file names for these graphs have the format:\\ \nolinkurl{CLK_01_Name_A_Refe
 
 \subsubsection{Channel Separation}
 
-When the profile has \textit{channel separation} blocks and both files are stereo, a graph summarizes the results for each of those blocks.\footnote{See appendix~\ref{separation}.} Each block has a pair of bars, one for the \textit{Reference} and one for the \textit{Comparison}, labeled below each bar, with the separation in \ac{db} and the active channel on top. Higher is better. A hollow bar means the leak into the silent channel is below its noise floor, so the value is only a minimum. When the tone plays in both channels, the level difference between left and right and their phase difference are shown instead of bars.
+When the profile has \textit{channel separation} blocks and both files are stereo, a graph summarizes the results for each of those blocks.\footnote{See appendix~\ref{separation}.} Each block has a pair of bars, one for the \textit{Reference} and one for the \textit{Comparison}, labeled below each bar, with the separation in \ac{db} and the active channel on top. Higher is better. A hollow bar means the leak into the silent channel is lost in its noise, so the value is a minimum: the separation is at least that much. When the tone plays in both channels, the level difference between left and right and their phase difference are shown instead of bars.
 
 Below each block are its name and its state: the active channel and frequency, \textit{CM L/R swapped} when the \textit{Comparison} plays the tone in the opposite channel to the \textit{Reference}, or \textit{channels differ} when one file plays it in both channels and the other in one. A warning is drawn when the \textit{Comparison}'s channels are swapped. As in every graph, it only reports how the \textit{Comparison} differs from the \textit{Reference}, not which file is right.
 
@@ -1809,7 +1809,7 @@ PCM16_Sep      18   3  20  4 rose    C *
 
 For each block, the strongest frequency within the analyzed range is found in each channel, and the louder channel is taken as the \textit{active} one. In the other channel, the \textit{leak} is the strongest value within two bins of that frequency, and its \textit{noise floor} is the median of the bins around it, leaving out the closest eight bins to each side. The separation is the level of the active channel over the leak, in \ac{db}.
 
-If the leak is less than \db{6} above the noise floor of the silent channel, it can't be told apart from the noise. The separation is then measured against the noise floor, and reported as a minimum, for example \textit{$\geq$ 72.4dB}. If the silent channel has no signal at all, it is reported as \textit{digital silence}.
+If the leak is less than \db{6} above the noise floor of the silent channel, it can't be told apart from the noise. Since a leak that small can hide in the noise, only the noise floor less \db{6} is certain: the separation is measured against it and reported as a minimum, for example \textit{$\geq$ 72.4dB}. If the silent channel has no signal at all, it is reported as \textit{digital silence}.
 
 When the leak is less than \db{10} below the active channel, the tone is considered to play in both channels. The level difference between left and right, and the phase difference between them, are reported instead.
 

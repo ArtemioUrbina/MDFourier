@@ -4896,8 +4896,9 @@ double GetSeparationDB(AudioBlocks *block, int *limited)
 	if(block->sepFloorMag > 0 && (block->sepLeakMag == 0 ||
 		20*log10(block->sepLeakMag/block->sepFloorMag) < SEP_NOISE_LIMIT_DB))
 	{
+		// a leak this close to the floor can hide in it, so only floor - 6dB is certain
 		*limited = 1;
-		return 20*log10(block->sepActiveMag/block->sepFloorMag);
+		return 20*log10(block->sepActiveMag/block->sepFloorMag) - SEP_NOISE_LIMIT_DB;
 	}
 	if(!block->sepLeakMag)
 		return 0;

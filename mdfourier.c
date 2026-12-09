@@ -3884,12 +3884,12 @@ void ReportSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSigna
 		logmsg(" - %d result(s) limited by the noise floor\n", limitedCount);
 	if(inverted && inverted == single)
 	{
-		logmsg(" - WARNING: Left and Right are inverted between Reference and Comparison\n");
+		logmsg(" - WARNING: Comparison L/R swapped in every single channel block\n");
 		config->warningStereoReversed = 1;
 	}
 	else if(inverted)
 	{
-		logmsg(" - WARNING: Left and Right are inverted in %d of %d single channel blocks\n", inverted, single);
+		logmsg(" - WARNING: Comparison L/R swapped in %d of %d single channel blocks\n", inverted, single);
 		config->warningStereoReversed = 1;
 	}
 	if(differ)

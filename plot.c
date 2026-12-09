@@ -7405,17 +7405,17 @@ void PlotSeparation(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal,
 	pl_fmove_r(plot.plotter, left, bottom - resY*0.09);
 	pl_alabel_r(plot.plotter, 'l', 'c', "Bars: separation in dB for the active channel");
 	pl_fmove_r(plot.plotter, left, bottom - resY*0.105);
-	pl_alabel_r(plot.plotter, 'l', 'c', "Hollow: separation is below the noise floor");
+	pl_alabel_r(plot.plotter, 'l', 'c', "Hollow: leak lost in the noise, separation is at least this");
 
 	if(inverted)
 	{
 		pl_pencolor_r(plot.plotter, 0xffff, 0x5555, 0);
 		pl_fmove_r(plot.plotter, left, bottom + height + resY*0.03);
 		if(inverted == single)
-			pl_alabel_r(plot.plotter, 'l', 'c', "WARNING: Left and Right are inverted between Reference and Comparison in every step");
+			pl_alabel_r(plot.plotter, 'l', 'c', "WARNING: Comparison L/R swapped in every single channel step");
 		else
 		{
-			sprintf(label, "WARNING: Left and Right are inverted in %d of %d single channel steps", inverted, single);
+			sprintf(label, "WARNING: Comparison L/R swapped in %d of %d single channel steps", inverted, single);
 			pl_alabel_r(plot.plotter, 'l', 'c', label);
 		}
 	}
