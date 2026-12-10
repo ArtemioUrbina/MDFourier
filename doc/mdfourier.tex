@@ -1190,7 +1190,7 @@ The file names for these graphs have the format:\\ \nolinkurl{PHASE_DIFF__ALL_Re
 
 \subsubsection{Waveforms}
 
-Plots the samples of selected blocks from both files. By default these are the \textit{sync} pulses and the blocks of type \textit{time domain} in the profile. For the \textit{sync} pulses, it shows the frame before each pulse and the one with the pulse. It is disabled with \textit{-Q}.
+Plots the samples of selected blocks from both files. By default these are the \textit{sync} pulses and the blocks of type \textit{time domain} in the profile. For the \textit{sync} pulses, it shows the frame before each pulse and the pulse itself. It is disabled with \textit{-Q}.
 
 The \textit{-u} option creates them for every block: \textit{-uu} plots the samples after applying the window used for the \ac{dft}, and \textit{-uuu} creates both. \textit{-uuuu} does the same, and shows the zero padding as used, without clipping it when it is present in both files. The \textit{-H} option creates them only for the blocks with a high percentage of differences, for example \textit{-H 5} for those with more than \textit{5\%}. The vertical scale can be zoomed with \textit{-a}.
 
@@ -1575,7 +1575,15 @@ When the clocks differ by \textit{0.08} cents or more, a warning is shown in the
 
 A \textit{[CLKID]} section after a clock line lists known values for that clock. The first line has the number of entries, and each entry has a \textit{name}, the \textit{nominal} clock in \ac{hz} and a \textit{tolerance}. The tolerance can be in \textit{ppm}, in cents (\textit{c} or \textit{cents}) or in \ac{hz}, for example \textit{250ppm}, \textit{0.5c} or \textit{10Hz}.
 
-The measured clock of each file is matched against these ranges. When it is within one, it is reported by name, along with how far it is from the nominal value. When it doesn't match any, it is reported as \textit{Unknown} along with the nearest entry. A warning is shown when loading a profile with overlapping ranges.
+The measured clock of each file is matched against these ranges. When it is within one, it is reported by name, along with how far it is from the nominal value. When it doesn't match any, only its measured rate is reported, and the graphs show no name for it. If the nearest entry is within two half-widths of its range, measured from its nominal value, it is added as a hint, since the clock is probably that one slightly further off than expected:
+
+\begin{verbatim}
+ - Comparison measured at: 22146.2300Hz, close to ESS [-532.40 ppm from 22158.0000Hz,
+   range is +/-500ppm]
+ - Comparison measured at: 22077.9012Hz
+\end{verbatim}
+
+A warning is shown when loading a profile with overlapping ranges.
 
 \section{Adjusting clocks with \textit{-j}}
 

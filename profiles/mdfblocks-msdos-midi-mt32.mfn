@@ -1,0 +1,56 @@
+MDFourierAudioBlockFile 2.3
+DOS: MIDI MT-32
+[VideoModes] 1
+VGA70 14.26805 449 6000 14 10
+MIDI y 3 880.0 0.5 1 2 3 4 5 6 7 8 9 10 11 12 13
+[CLKID] 4
+A440        440.0        250ppm
+MT-32       441.915      250ppm
+SC-55       440.454      250ppm
+SC-88       440.193      150ppm
+CUST o 121 261.6255653 1.6817928 19 14 15 16 17 18
+[MonoBalanceBlock] 3      ;MIDICLK, the tuning tone held
+[ToneLines] 43
+Sync            s   1  20  0 red     m
+    PADDING     k   1  20  0 gray    m
+Silence         n   1  20  0 gray    m
+MIDICLK         1   1  60  0 orange  m - x
+    PADDING     k   1  20  0 red     m
+Tone_Sweep      2  30  10  2 sky     s *
+    PADDING     k   1  20  0 red     m
+Tone_Level      3   8  40  24 canary  s *
+    PADDING     k   1  20  0 red     m
+Tone_Pan        4   3  40  8 rose    C *
+    PADDING     k   1  20  0 red     m
+Strings          5   8  40  8 green   s *
+    PADDING     k   1  20  0 red     m
+Organ            6   8  40  32 yellow  s *
+    PADDING     k   1  20  0 red     m
+Bass             7   8  40  8 blue    s *
+    PADDING     k   1  20  0 red     m
+Brass            8   8  40  32 orange  s *
+    PADDING     k   1  20  0 red     m
+Woodwind         9   8  40  32 cyan    s *
+    PADDING     k   1  20  0 red     m
+Mallet          10   8  40  32 magenta s *
+    PADDING     k   1  20  0 red     m
+Plucked         11   8  40  32 lime    s *
+    PADDING     k   1  20  0 red     m
+Synth           12   8  40  8 violet  s *
+    PADDING     k   1  20  0 red     m
+CustomCLK       19   1  60  0 mint    m - x
+    PADDING     k   1  20  0 red     m
+Brass17         14   8  40  8 salmon  s *
+    PADDING     k   1  20  0 red     m
+HeavyBass       15   8  40  32 indigo  s *
+    PADDING     k   1  20  0 red     m
+SawWave         16   8  40  32 emerald s *
+    PADDING     k   1  20  0 red     m
+SynStrings      17   8  40  8 cobalt  s *
+    PADDING     k   1  20  0 red     m
+Rhodes2         18   8  40  32 scarlet s *
+    PADDING     k   1  20  0 red     m
+Drums          13   8  40  8 pink    s *
+    PADDING     k   1  60  0 red     m
+Silence         n   1  20  0 gray    m
+Sync            s   1  20  0 red     m

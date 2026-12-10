@@ -56,7 +56,8 @@ double FindMaxSampleInBlock(AudioBlocks *AudioArray);
 void FindViewPort(parameters *config);
 int ReportClockResults(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal, parameters *config);
 int ReportClock(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal, int clockIdx, parameters *config);
-int IdentifyCLK(double measured, int *matches, double *ppmDiff, ClockDef *clock);
+double GetCLKRangeDistance(double measured, CLKIdentity *id);
+int IdentifyCLK(double measured, int *matches, double *ppmDiff, double *distance, ClockDef *clock);
 void ReportCLKIdentity(char *roleName, double measured, int *clkID, ClockDef *clock);
 int RecalculateFrequencyStructures(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal, parameters *config);
 int NormalizeAndFinishProcess(AudioSignal **ReferenceSignal, AudioSignal **ComparisonSignal, parameters *config);
@@ -493,13 +494,25 @@ int SkipMissingOptionalClocks(AudioSignal *ReferenceSignal, AudioSignal *Compari
 	return disabled;
 }
 
-int IdentifyCLK(double measured, int *matches, double *ppmDiff, ClockDef *clock)
+#define CLKID_NEAR_RANGES	2.0
+
+double GetCLKRangeDistance(double measured, CLKIdentity *id)
+{
+	double	halfWidth = (id->maxHz - id->minHz)/2;
+
+	if(halfWidth <= 0)
+		return measured == id->nominal ? 0 : HUGE_VAL;
+	return fabs(measured - id->nominal)/halfWidth;
+}
+
+int IdentifyCLK(double measured, int *matches, double *ppmDiff, double *distance, ClockDef *clock)
 {
 	int		i = 0, bestMatch = CLKID_NONE, nearest = CLKID_NONE;
-	double	ppm = 0, bestMatchPPM = 0, nearestPPM = 0;
+	double	ppm = 0, bestMatchPPM = 0, nearestPPM = 0, dist = 0, nearestDist = 0;
 
 	*matches = 0;
 	*ppmDiff = 0;
+	*distance = 0;
 
 	if(!clock->ids || !clock->idCount || measured <= 0)
 		return CLKID_NONE;
@@ -507,11 +520,14 @@ int IdentifyCLK(double measured, int *matches, double *ppmDiff, ClockDef *clock)
 	for(i = 0; i < clock->idCount; i++)
 	{
 		ppm = (measured - clock->ids[i].nominal)/clock->ids[i].nominal*1000000.0; 
+		dist = GetCLKRangeDistance(measured, &clock->ids[i]);
 
-		if(nearest == CLKID_NONE || fabs(ppm) < fabs(nearestPPM))
+		// nearest in range widths, so a wide range counts as closer at the same ppm
+		if(nearest == CLKID_NONE || dist < nearestDist)
 		{
 			nearest = i;
 			nearestPPM = ppm;
+			nearestDist = dist;
 		}
 
 		if(measured >= clock->ids[i].minHz && measured <= clock->ids[i].maxHz)
@@ -532,16 +548,17 @@ int IdentifyCLK(double measured, int *matches, double *ppmDiff, ClockDef *clock)
 	}
 
 	*ppmDiff = nearestPPM;
+	*distance = nearestDist;
 	return nearest;
 }
 
 void ReportCLKIdentity(char *roleName, double measured, int *clkID, ClockDef *clock)
 {
 	int		index = CLKID_NONE, matches = 0;
-	double	ppmDiff = 0;
+	double	ppmDiff = 0, distance = 0;
 
 	*clkID = CLKID_NONE;
-	index = IdentifyCLK(measured, &matches, &ppmDiff, clock);
+	index = IdentifyCLK(measured, &matches, &ppmDiff, &distance, clock);
 	if(index == CLKID_NONE)
 		return;
 
@@ -557,12 +574,15 @@ void ReportCLKIdentity(char *roleName, double measured, int *clkID, ClockDef *cl
 		logmsg("\n");
 	}
 	else
-	{
-		logmsg(" - %s identified as: Unknown, nearest is %s [%0.2lf ppm from %0.04lfHz, range is +/-%g%s]\n",
-			roleName, clock->ids[index].displayName,
-			ppmDiff, clock->ids[index].nominal,
-			clock->ids[index].tolerance, GetCLKToleranceUnit(&clock->ids[index]));
-	}
+		if(distance <= CLKID_NEAR_RANGES)
+		{
+			logmsg(" - %s measured at: %0.4lfHz, close to %s [%0.2lf ppm from %0.04lfHz, range is +/-%g%s]\n",
+				roleName, measured, clock->ids[index].displayName,
+				ppmDiff, clock->ids[index].nominal,
+				clock->ids[index].tolerance, GetCLKToleranceUnit(&clock->ids[index]));
+		}
+		else
+			logmsg(" - %s measured at: %0.4lfHz\n", roleName, measured);
 }
 
 int ReportClock(AudioSignal *ReferenceSignal, AudioSignal *ComparisonSignal, int clockIdx, parameters *config)

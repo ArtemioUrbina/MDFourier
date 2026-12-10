@@ -1,0 +1,82 @@
+MDFourierAudioBlockFile 2.3
+DOS: Creative CMS and ADPCM
+[VideoModes] 1
+VGA70 14.26805 449 6000 14 10
+FM o 5 6002.078595 8.283114 1 2 3 4
+[CLKID] 4
+OPL2/3      49715.9028   600ppm
+CQM         49804.4221   500ppm
+ESFM|Crystal 49620.4000  150ppm
+OPL3-SAx|OPL3-L 49515.7895 500ppm
+CMS o 53 6005.947987 1192 5 6 7 8 9 10 11 12 13
+[CLKID] 2
+CMS         7159090.0    500ppm
+SAA1099     8000000.0    500ppm
+PCM_8_M o 290 2717.391304 8 21 22 23
+[CLKID] 5
+Nominal     22222.2222   500ppm
+DSP2|SBPro  21856.0      7400ppm
+SB16        22050.0      500ppm
+OPL3-SAx    22138.1      300ppm
+ESS         22158.0      500ppm
+ADPCM o 210 1250.000000 8 14 15 16 17 18 19 20
+[CLKID] 5
+DSP2|SBPro  10001.0      300ppm
+SB16        9958.2       150ppm
+OPL3-SAx    9962.1       150ppm
+ESS         9971.1       150ppm
+Crystal     10026.8      300ppm
+[MonoBalanceBlock] 3      ;MIXER, the one tone every card plays
+[ToneLines] 52
+Sync               s   1  20  0 red     m
+    PADDING        k   1  20  0 red     m
+Silence            n   1  20  0 gray    m
+MIXER              W   1  10    salmon  m 1000 2000 Mixer 1500 2500 Windows
+    PADDING        k   1  20  0 gray    m
+FM_CHIPID          1   1  60  0 orange  m - x
+    PADDING        k   1  20  0 red     m
+FM_Sweep           2  32  20  4 green   s *
+    PADDING        k   1  25  0 red     m
+FM_Level           3   8  20  4 canary  s *
+    PADDING        k   1  20  0 red     m
+FM_Sep             4   3  20  4 salmon  C
+    PADDING        k   1  20  0 gray    m
+CMSCLK             5   1  60  0 orange  m - x
+    PADDING        k   1  20  0 red     m
+Notes              6  96  20  4 lime    s *
+    PADDING        k   1  20  0 red     m
+Levels             7  15  20  4 yellow  s *
+    PADDING        k   1  20  0 red     m
+Voices             8  12  20  4 cyan    m *
+    PADDING        k   1  20  0 red     m
+Separation         9   3  20  4 violet  C
+    PADDING        k   1  20  0 red     m
+Noise             10   7  40  8 aqua    s - b
+    PADDING        k   1  20  0 red     m
+Envelope          11   7  40  8 mint    s *
+    PADDING        k   1  20  0 red     m
+Stack             12   6  20  4 pink    s *
+    PADDING        k   1  20  0 red     m
+Chord             13   1  60 16 emerald s *
+    PADDING        k   1  40  0 gray    m
+ADPCM_CLK         14   1  60  3 purple  m - x
+    PADDING        k   1  20  0 red     m
+ADPCM_4_Sine      15  16  10  2 magenta m *
+    PADDING        k   1  20  0 red     m
+ADPCM_4_Level     16   8  20  4 rose    m *
+    PADDING        k   1  20  0 red     m
+ADPCM_3_Sine      17  16  10  2 aquamarine m *
+    PADDING        k   1  20  0 red     m
+ADPCM_3_Level     18   8  20  4 scarlet m *
+    PADDING        k   1  20  0 red     m
+ADPCM_2_Sine      19  16  10  2 blue    m *
+    PADDING        k   1  20  0 red     m
+ADPCM_2_Level     20   8  20  4 pink    m *
+    PADDING        k   1  20  0 red     m
+PCM_8_M_CLK       21   1  60  3 indigo  m - x
+PCM_8_M_Idle       t   1  20  0 sky     m
+PCM_8_M_Sine      22  64  10  2 sky     m *
+    PADDING        k   1  20  0 red     m
+PCM_8_M_Level     23   8  20  4 cobalt  m *
+Silence            n   1  20  0 gray    m
+Sync               s   1  20  0 red     m

@@ -1,0 +1,46 @@
+MDFourierAudioBlockFile 2.3
+DOS: MIDI GM
+[VideoModes] 1
+VGA70 14.26805 449 6000 14 10
+MIDI y 3 880.0 0.5
+[CLKID] 7
+A440        440.0        250ppm
+MT-32       441.915      250ppm
+SC-55       440.454      250ppm
+SC-88       440.193      100ppm
+SC-88_GM    438.848      100ppm
+MU2000_EX   438.162      150ppm
+MU2000_GS   440.266      60ppm
+[MonoBalanceBlock] 3     ;MIDICLK
+[ToneLines] 31
+Sync            s   1  20  0 red      m
+    PADDING     k   1  20  0 gray     m
+Silence         n   1  20  0 gray     m
+MIDICLK         1   1  60  0 orange   m - x
+    PADDING     k   1  20  0 red      m
+Tone_Sweep      2  30  10  2 sky      s *
+    PADDING     k   1  20  0 red      m
+Tone_Level      3   8  40  8 canary   s *
+    PADDING     k   1  20  0 red      m
+Tone_Pan        4   3  40  8 rose     C *
+    PADDING     k   1  20  0 red      m
+Strings         5   8  40  24 green   s *
+    PADDING     k   1  20  0 red      m
+Organ           6   8  40  32 yellow  s *
+    PADDING     k   1  20  0 red      m
+Bass            7   8  40  32 blue    s *
+    PADDING     k   1  20  0 red      m
+Brass           8   8  40  32 orange  s *
+    PADDING     k   1  20  0 red      m
+Woodwind        9   8  40  32 cyan    s *
+    PADDING     k   1  20  0 red      m
+Mallet          10  8  40  32 magenta s *
+    PADDING     k   1  20  0 red      m
+Plucked         11  8  40  32 lime    s *
+    PADDING     k   1  20  0 red      m
+Synth           12  8  40  32 violet  s *
+    PADDING     k   1  20  0 red      m
+Drums           13  8  40  24 pink    s *
+    PADDING     k   1  60  0 red      m
+Silence         n   1  20  0 gray     m
+Sync            s   1  20  0 red      m

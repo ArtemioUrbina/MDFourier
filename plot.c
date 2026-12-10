@@ -1822,8 +1822,6 @@ char *GetCLKIdentityName(AudioSignal *Signal, int clock, parameters *config)
 		return NULL;
 
 	clkID = Signal->role == ROLE_REF ? clockDef->refID : clockDef->comID;
-	if(clkID == CLKID_UNKNOWN)
-		return "Unknown";		
 	if(clkID < 0 || clkID >= clockDef->idCount)
 		return NULL;
 	return clockDef->ids[clkID].displayName;
