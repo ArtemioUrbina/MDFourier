@@ -9,9 +9,8 @@ CQM         49804.4221   500ppm
 ESFM|Crystal 49620.4000  150ppm
 OPL3-SAx|OPL3-L 49515.7895 500ppm
 PCM_8_M y 309 2777.7777778 8.0 10 11 12
-[CLKID] 5
+[CLKID] 4
 Nominal     22222.2222   500ppm
-DSP2|SBPro  21856.0      7400ppm
 SB16        22050.0      500ppm
 OPL3-SAx    22138.1      300ppm
 ESS         22158.0      500ppm
@@ -30,7 +29,7 @@ ESS         21676.3131   300ppm
 OPL3-SAx    21656.8490   300ppm
 PCM_16_S o 523 5512.5 8.0 17 18 19 20
 [CLKID] 1
-Nominal     44100.0      300ppm
+Nominal     44100.0      500ppm
 [MonoBalanceBlock] 2
 [ToneLines] 48
 Sync               s   1  20  0 red     m
