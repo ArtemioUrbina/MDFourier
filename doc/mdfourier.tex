@@ -1561,12 +1561,12 @@ For each clock, the log reports the tone and clock for both files, and the diffe
 
 \begin{verbatim}
 * Estimated FM Clocks based on expected 6002.0786 Hz
-  on note CHIPID# 0:
- - Reference: 5991.0682Hz -> 49624.7005Hz
- - Comparison: 6001.4791Hz -> 49710.9359Hz
- - Reference identified as: ESFM [-0.14 ppm from 49624.7075Hz]
- - Comparison identified as: OPL2/3 [-99.91 ppm from 49715.9028Hz]
- - Pitch difference in cents: -3.00584
+  on note FM_CHIPID# 0:
+ - Reference: 5991.0542Hz -> 49624.5851Hz
+ - Comparison: 6003.2303Hz -> 49725.4409Hz
+ - Reference identified as: ESFM|Crystal [84.34 ppm from 49620.4000Hz]
+ - Comparison identified as: OPL2/3 [191.85 ppm from 49715.9028Hz]
+ - Pitch difference in cents: -3.51495
 \end{verbatim}
 
 When the clocks differ by \textit{0.08} cents or more, a warning is shown in the log and in the graphs.
@@ -1575,10 +1575,10 @@ When the clocks differ by \textit{0.08} cents or more, a warning is shown in the
 
 A \textit{[CLKID]} section after a clock line lists known values for that clock. The first line has the number of entries, and each entry has a \textit{name}, the \textit{nominal} clock in \ac{hz} and a \textit{tolerance}. The tolerance can be in \textit{ppm}, in cents (\textit{c} or \textit{cents}) or in \ac{hz}, for example \textit{250ppm}, \textit{0.5c} or \textit{10Hz}.
 
-The measured clock of each file is matched against these ranges. When it is within one, it is reported by name, along with how far it is from the nominal value. When it doesn't match any, only its measured rate is reported, and the graphs show no name for it. If the nearest entry is within two half-widths of its range, measured from its nominal value, it is added as a hint, since the clock is probably that one slightly further off than expected:
+The measured clock of each file is matched against these ranges. When it is within one, it is reported by name, along with how far it is from the nominal value. When it doesn't match any, only its measured rate is reported, and the graphs show no name for it. If the nearest entry's nominal is within twice its tolerance, it is added as a hint: the clock may be that one, slightly further off than expected:
 
 \begin{verbatim}
- - Comparison measured at: 22146.2300Hz, close to ESS [-532.40 ppm from 22158.0000Hz,
+ - Comparison measured at: 22146.2300Hz, close to ESS [-531.19 ppm from 22158.0000Hz,
    range is +/-500ppm]
  - Comparison measured at: 22077.9012Hz
 \end{verbatim}
