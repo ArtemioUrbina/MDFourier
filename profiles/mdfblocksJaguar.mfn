@@ -1,0 +1,22 @@
+MDFourierAudioBlockFile 2.3
+Atari: Jaguar
+[VideoModes] 2
+NTSC 16.6514 262 5771 14 10
+PAL  19.9683 312 5771 14 10
+DAC y 2 5770.595920 4608
+[CLKID] 2
+NTSC        26590906.0   50ppm
+PAL         26593900.0   50ppm
+[MonoBalanceBlock] 39      ;Use 1khz-ish, DAC_Sine# 36
+[ToneLines] 11
+Sync               s   1  20  0 red     m
+Silence            n   1  20  0 gray    m
+DAC_CLK            1   1  60  0 orange  m - x
+DAC_Sine           2  64  10  2 green   m
+DAC_Level          3   6  20  4 lime    m
+DAC_Sep            4   3  20  4 violet  C
+DAC_20k_Sine       5  32  10  2 canary  m
+DAC_15k_Sine       6  32  10  2 sky     m
+DAC_10k_Sine       7  32  10  2 pink    m
+Silence            n   1  20  1 gray    m
+Sync               s   1  20  0 red     m
